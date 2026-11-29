@@ -32,7 +32,7 @@ public class RoomService {
         Properties property = propertiesRepository.findById(room.getProperty().getId())
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Property not found"));
 
-        if (roomRepository.existsByPropertyIdAndRoomNumber(property.getId(), room.getRoomNumber())) {
+        if (roomRepository.existsByProperty_IdAndRoomNumber(property.getId(), room.getRoomNumber())) {
             throw new ResponseStatusException(HttpStatus.CONFLICT,
                     "Room number already exists in this property");
         }
@@ -51,7 +51,7 @@ public class RoomService {
     }
 
     public List<Room> getRoomsByProperty(Long propertyId) {
-        return roomRepository.findByPropertyId(propertyId);
+        return roomRepository.findByProperty_Id(propertyId);
     }
 
     public Room updateRoom(Long roomId, Room updated) {
@@ -59,7 +59,7 @@ public class RoomService {
 
         if (updated.getRoomNumber() != null
                 && !updated.getRoomNumber().equals(existing.getRoomNumber())
-                && roomRepository.existsByPropertyIdAndRoomNumber(
+                && roomRepository.existsByProperty_IdAndRoomNumber(
                         existing.getProperty().getId(), updated.getRoomNumber())) {
             throw new ResponseStatusException(HttpStatus.CONFLICT,
                     "Room number already exists in this property");

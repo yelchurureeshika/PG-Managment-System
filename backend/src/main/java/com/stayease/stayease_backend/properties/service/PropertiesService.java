@@ -42,7 +42,7 @@ public class PropertiesService {
     }
 
     public List<Properties> getPropertiesByOwner(Long ownerId) {
-        return propertiesRepository.findByOwnerId(ownerId);
+        return propertiesRepository.findByOwner_Id(ownerId);
     }
 
     public List<Properties> searchProperties(String city) {

@@ -10,7 +10,7 @@ import com.stayease.stayease_backend.properties.entity.Properties;
 @Repository
 public interface PropertiesRepository extends JpaRepository<Properties, Long>{
 
-    public List<Properties> findByOwnerId(Long ownerId);
+    public List<Properties> findByOwner_Id(Long ownerId);
 
     public List<Properties> findByCityIgnoreCase(String city);
 
