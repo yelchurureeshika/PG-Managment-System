@@ -1,0 +1,8 @@
+user.name=Pavan M
+user.email=pavanm08.grad@gmail.com
+credential.helper=manager
+core.autocrlf=true
+filter.lfs.required=true
+filter.lfs.clean=git-lfs clean -- %f
+filter.lfs.smudge=git-lfs smudge -- %f
+filter.lfs.process=git-lfs filter-process
