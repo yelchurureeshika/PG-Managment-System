@@ -2,6 +2,7 @@ package com.stayease.stayease_backend.bed.service;
 
 import java.math.BigDecimal;
 import java.util.List;
+import java.time.LocalDate;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -85,8 +86,20 @@ public class BedService {
     }
 
     // Beds not under maintenance. Date-range check is added with the Booking module.
-    public List<Bed> getAvailableBeds() {
-        return bedRepository.findByStatus("AVAILABLE");
+      public List<Bed> getAvailableBeds(Long propertyId, LocalDate checkIn, LocalDate checkOut) {
+        // no filters: just beds that are not under maintenance
+        if (propertyId == null && checkIn == null && checkOut == null) {
+            return bedRepository.findByStatus("AVAILABLE");
+        }
+        if (propertyId == null || checkIn == null || checkOut == null) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                    "propertyId, checkInDate and checkOutDate are all required");
+        }
+        if (!checkOut.isAfter(checkIn)) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                    "checkOutDate must be after checkInDate");
+        }
+        return bedRepository.findAvailableBeds(propertyId, checkIn, checkOut);
     }
 
     public Bed updateBed(Long id, Bed updated) {
